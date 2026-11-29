@@ -31,6 +31,7 @@ Last verified: 2026-11-26 10:50 Asia/Jerusalem, from `ss -ltnp` + systemd cgroup
 | og-connect (Universal Connect AI) | prod / dev | 21001–21005 / 21011–21015 (block 21000–21019) | none yet (claim by Boss 2026-11-26 for open-group-ai/og-connect: N01 api, N02 hosted web, N03 worker/events, N04 redis, N05 reserved; `sudo ss -ltnH` on prod-public-eu-01 at 14:10 Asia/Jerusalem shows no listeners in 210xx; absent from this file; 207xx/208xx held by open PRs #16/#18). Note: first block above the 18000–20999 convention because 180xx–209xx are allocated or claimed | open-group-ai/og-connect |
 | OpenMeeting | prod / dev | 22401–22405 / 22411–22415 (block 22400–22419) | none yet (claim by openmeeting.run 2026-11-27: N01 api+web (in-process worker), N02 reserved worker health, N03–N05 reserved; `sudo ss -ltnH` and nginx/systemd grep on prod-public-eu-01 show nothing in 224xx; absent from this file and open PRs) | open-group-ai/openmeeting |
 | OpenLogistics | prod / dev | 23601–23609 / 23611–23619 (block 23600–23619) | none yet (claim by openlogistics.run 2026-11-27: N01 api+web, N02 worker health, N03–N06 reserved, N07 optional redis, N08–N09 reserved; `sudo ss -tlnp` and nginx/systemd grep on prod-public-eu-01 show nothing in 236xx; absent from this file and all open PRs) | open-group-ai/docs-dev-openlogistics `docs/INFRA-INVENTORY.md` |
+| OpenInvoice | prod / dev | 25301–25305 / 25311–25315 (block 25300–25319) | prod 25301 api+web (`openinvoice-prod-api`), 25302 worker health (`openinvoice-prod-worker`); dev 25311 api+web (`openinvoice-dev-api`), 25312 worker health (`openinvoice-dev-worker`); N03–N05 reserved. Moved 2026-11-27 from 21700–21719 after `openauction-prod-api`/`-worker` bound 21701/21702 (13:40 IST) without a claim; 253xx free at `sudo ss -ltnpH` 2026-11-27 ~12:20 UTC, absent from nginx, systemd, this file and all open .github PR diffs | open-group-ai/openinvoice `deploy/` |
 Other app blocks are listed in the live table below; promote them to this curated table when the owning app confirms its block.
 
 ## prod-adult-eu-01 (51.77.85.223) — allocated app blocks (curated)
@@ -45,6 +46,8 @@ Adult apps only (separate host from prod-public-eu-01; numbers may repeat across
 Verified 2026-11-26 12:50 Asia/Jerusalem with `ss -ltnp` on prod-adult-eu-01: 18800, 18801, 18811, 18850, 18851, 18861 listening; 18802/18852 idle (B slots).
 
 ## Known irregularities (2026-11-26, not yet fixed)
+
+- 21701 / 21702: `openauction-prod-api` / `openauction-prod-worker` (since 2026-11-27 13:40 IST) have no registry claim; OpenAuction's code defaults dev to 21711/21712. Owner: OpenAuction; claim 21700–21719 here.
 
 - 19031 / 19032 / 19098: OpenMap API processes (`node apps/api/src/server.ts`) running outside systemd in login sessions (19031 dev with deleted cwd, 19032 prod, 19098 places bootstrap). Owner: OpenMap; move into units or stop.
 - 18002: `openmap-engine-tunnel` (Valhalla forward) sits inside OpenFix's 18001–18004 block.
@@ -198,6 +201,7 @@ Verified 2026-11-26 12:50 Asia/Jerusalem with `ss -ltnp` on prod-adult-eu-01: 18
 
 ## Changelog
 
+- 2026-11-27: OpenInvoice claims prod 25301–25305 and dev 25311–25315 (block 25300–25319) on prod-public-eu-01, replacing its earlier unmerged 21700–21719 claim. `openauction-prod-api`/`-worker` hold 21701/21702 without a registry entry, and OpenAuction's dev default (21711/21712) overlaps that block, so OpenAuction should claim it. No other entry changed.
 - 2026-11-27: OpenLogistics claims 23600–23619 on prod-public-eu-01 (prod 23601–23609, dev 23611–23619; API+web 23601/23611, worker health 23602/23612, optional redis 23607/23617). Nothing bound at 236xx and no nginx/systemd/PR conflicts; no other entry changed.
 - 2026-11-27: OpenPDF moves to 25200–25219 (prod 25201–25209, dev 25211–25219). OpenAvatar started on 22801–22802 and 22811–22812 without a claim; recorded as observed. No running service changed.
 - 2026-11-27: OpenPDF moves to 22800–22819 (prod 22801–22809, dev 22811–22819). Its earlier block 22300–22319 (#28) is bound by OpenCRM, recorded here as observed. No running service changed.
