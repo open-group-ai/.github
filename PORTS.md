@@ -32,6 +32,7 @@ Last verified: 2026-11-26 10:50 Asia/Jerusalem, from `ss -ltnp` + systemd cgroup
 | OpenMeeting | prod / dev | 22401–22405 / 22411–22415 (block 22400–22419) | none yet (claim by openmeeting.run 2026-11-27: N01 api+web (in-process worker), N02 reserved worker health, N03–N05 reserved; `sudo ss -ltnH` and nginx/systemd grep on prod-public-eu-01 show nothing in 224xx; absent from this file and open PRs) | open-group-ai/openmeeting |
 | OpenLogistics | prod / dev | 23601–23609 / 23611–23619 (block 23600–23619) | none yet (claim by openlogistics.run 2026-11-27: N01 api+web, N02 worker health, N03–N06 reserved, N07 optional redis, N08–N09 reserved; `sudo ss -tlnp` and nginx/systemd grep on prod-public-eu-01 show nothing in 236xx; absent from this file and all open PRs) | open-group-ai/docs-dev-openlogistics `docs/INFRA-INVENTORY.md` |
 | OpenInvoice | prod / dev | 25301–25305 / 25311–25315 (block 25300–25319) | prod 25301 api+web (`openinvoice-prod-api`), 25302 worker health (`openinvoice-prod-worker`); dev 25311 api+web (`openinvoice-dev-api`), 25312 worker health (`openinvoice-dev-worker`); N03–N05 reserved. Moved 2026-11-27 from 21700–21719 after `openauction-prod-api`/`-worker` bound 21701/21702 (13:40 IST) without a claim; 253xx free at `sudo ss -ltnpH` 2026-11-27 ~12:20 UTC, absent from nginx, systemd, this file and all open .github PR diffs | open-group-ai/openinvoice `deploy/` |
+| OpenPrompt | prod / dev | 21101–21105 / 21111–21115 (block 21100–21119) | none yet (claim by openprompt.run 2026-12-05: N01 api+web+SSR with in-process worker, N02–N05 reserved; `sudo ss -ltnH` and nginx/systemd grep on prod-public-eu-01 show nothing in 21100–21119; absent from this file and all open .github PRs) | open-group-ai/openprompt `deploy/` |
 Other app blocks are listed in the live table below; promote them to this curated table when the owning app confirms its block.
 
 ## prod-adult-eu-01 (51.77.85.223) — allocated app blocks (curated)
@@ -201,6 +202,7 @@ Verified 2026-11-26 12:50 Asia/Jerusalem with `ss -ltnp` on prod-adult-eu-01: 18
 
 ## Changelog
 
+- 2026-12-05: OpenPrompt claims 21100–21119 on prod-public-eu-01 (prod 21101–21105, dev 21111–21115; api+web 21101/21111). Nothing bound in 211xx and no nginx/systemd/PR conflicts; no other entry changed.
 - 2026-11-27: OpenInvoice claims prod 25301–25305 and dev 25311–25315 (block 25300–25319) on prod-public-eu-01, replacing its earlier unmerged 21700–21719 claim. `openauction-prod-api`/`-worker` hold 21701/21702 without a registry entry, and OpenAuction's dev default (21711/21712) overlaps that block, so OpenAuction should claim it. No other entry changed.
 - 2026-11-27: OpenLogistics claims 23600–23619 on prod-public-eu-01 (prod 23601–23609, dev 23611–23619; API+web 23601/23611, worker health 23602/23612, optional redis 23607/23617). Nothing bound at 236xx and no nginx/systemd/PR conflicts; no other entry changed.
 - 2026-11-27: OpenPDF moves to 25200–25219 (prod 25201–25209, dev 25211–25219). OpenAvatar started on 22801–22802 and 22811–22812 without a claim; recorded as observed. No running service changed.
