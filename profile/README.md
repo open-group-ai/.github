@@ -1,13 +1,10 @@
-<img src="./open-group-mark.png" width="96" height="96" alt="Open Group linked-ring mark">
-
-
 # Open Group
+
+[![Open Group — AI-first products and developer tools](./open-group-banner.svg)](https://openhome.run/grupo-open)
 
 Open Group builds AI-first products and developer tools for everyday work and life.
 
 [Explore Open Group](https://openhome.run/grupo-open) · [Browse public repositories](https://github.com/orgs/open-group-ai/repositories?type=public)
-
-[![Open Home, part of Open Group](https://openhome.run/brand-card.png)](https://openhome.run/grupo-open)
 
 ## Start here
 
