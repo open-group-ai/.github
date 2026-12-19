@@ -1,3 +1,6 @@
+<img src="./open-group-mark.png" width="96" height="96" alt="Open Group linked-ring mark">
+
+
 # Open Group
 
 Open Group builds AI-first products and developer tools for everyday work and life.
